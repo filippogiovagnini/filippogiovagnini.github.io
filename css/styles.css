@@ -90,8 +90,9 @@ p {
 
 .intro-grid {
     display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2.2rem;
+    /* Wide enough for the longest one-line role under the name (30 characters, monospace) */
+    grid-template-columns: max(12rem, 30ch) minmax(0, 1fr);
+    gap: 2.5rem;
     align-items: start;
 }
 
@@ -113,6 +114,7 @@ p {
 .profile-summary p {
     margin-bottom: 0.04rem;
     line-height: 1.45;
+    white-space: nowrap; /* keep each role on one line */
 }
 
 .profile-links {
@@ -328,6 +330,19 @@ a.entry-mark-logo:hover {
     border-color: var(--link-hover);
 }
 
+.entry-mark-logo--logos,
+a.entry-mark-logo--logos:hover {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+/* Drawn slightly larger than its box, so it looks as big as the framed logos */
+.entry-mark-logo--logos img {
+    object-fit: contain;
+    transform: scale(1.06);
+}
+
 .entry-mark-blue {
     border-color: #b6cadf;
     background: #e8f0f8;
@@ -377,6 +392,10 @@ a.entry-mark-logo:hover {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+.no-break {
+    white-space: nowrap;
 }
 
 .timeline-entry h3 a {
@@ -456,8 +475,9 @@ a.entry-mark-logo:hover {
 
 .footer-emails {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: space-between;
     gap: 0.25rem 1rem;
 }
 
@@ -686,6 +706,15 @@ body > .site-footer p {
         align-items: start;
     }
 
+    /* Shrink with the screen so "AI Research Scientist @ Logos" stays on one line */
+    .profile-summary p {
+        font-size: min(0.89rem, 3.2vw);
+    }
+
+    .bio-copy {
+        margin-top: 1.25rem;
+    }
+
     .profile-photo {
         grid-row: span 2;
         width: 7.75rem;
@@ -762,6 +791,12 @@ body > .site-footer p {
 
     .footer-emails {
         justify-content: flex-start;
+    }
+}
+
+@media (max-width: 340px) {
+    .profile-summary p {
+        white-space: normal;
     }
 }
 
