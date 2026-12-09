@@ -12,10 +12,14 @@
     --line: #d9dde2;
     --link: #4d83b8;
     --link-hover: #205c95;
+    /* Content width: at least 46.5rem, and about 55% of wide windows */
+    --page-width: max(46.5rem, 55vw);
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html {
+    /* 16px up to ~1280px windows, then grows gently (19px at 1920, 22px at 2560, max 28px) */
+    font-size: clamp(100%, 0.625rem + 0.47vw, 175%);
     scroll-behavior: smooth;
     scroll-padding-top: 1.5rem;
 }
@@ -84,7 +88,7 @@ p {
 }
 
 .site-shell {
-    width: min(100%, 46.5rem);
+    width: min(100%, var(--page-width));
     margin: 0 auto;
 }
 
@@ -486,7 +490,7 @@ a.entry-mark-logo--logos:hover {
 .container-sm,
 .container-md,
 .container-big {
-    width: min(100%, 46.5rem);
+    width: min(100%, var(--page-width));
     margin-right: auto;
     margin-left: auto;
 }
@@ -665,7 +669,7 @@ a.entry-mark-logo--logos:hover {
 }
 
 body > .site-footer {
-    width: min(100%, 46.5rem);
+    width: min(100%, var(--page-width));
     margin-right: auto;
     margin-left: auto;
 }
