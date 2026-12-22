@@ -169,13 +169,13 @@ p {
 }
 
 .bio-copy a,
-.timeline-list a {
+.post p a {
     text-decoration: underline;
     text-decoration-color: #b6cfe8;
 }
 
 .bio-copy a:hover,
-.timeline-list a:hover {
+.post p a:hover {
     text-decoration-color: currentColor;
 }
 
@@ -278,7 +278,6 @@ p {
 
 .publication-copy h3,
 .timeline-entry h3,
-.note-entry h3,
 .teaching-entry h3,
 .repo-title {
     margin-bottom: 0.35rem;
@@ -289,7 +288,6 @@ p {
 
 .publication-copy p,
 .timeline-entry p,
-.note-entry p,
 .teaching-entry p,
 .repo p {
     margin-bottom: 0.28rem;
@@ -307,8 +305,7 @@ p {
     color: var(--muted);
 }
 
-.tag-link,
-.btn {
+.tag-link {
     display: inline-block;
     margin-top: 0.35rem;
     padding: 0.29rem 0.55rem;
@@ -320,22 +317,11 @@ p {
     line-height: 1.25;
 }
 
-.tag-link:hover,
-.btn:hover {
+.tag-link:hover {
     border-color: var(--link-hover);
     background-color: #f0f6fc;
     color: var(--link-hover);
     text-decoration: none;
-}
-
-.note-entry {
-    display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr);
-    gap: 1.15rem;
-    align-items: start;
-    margin-top: 2.4rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--line);
 }
 
 .entry-mark {
@@ -350,12 +336,6 @@ p {
     font-weight: 700;
     line-height: 1;
     text-align: center;
-}
-
-.entry-mark-red {
-    border-color: #d9b3b6;
-    background: #f7e9ea;
-    color: #8d2932;
 }
 
 .entry-mark-logo {
@@ -407,13 +387,6 @@ a.entry-mark-logo--logos:hover {
     border-color: #babdc1;
     background: #222528;
     color: #ffffff;
-}
-
-.entry-mark-gold {
-    border-color: #dac791;
-    background: #f8f1dc;
-    color: #695214;
-    font-size: 0.62rem;
 }
 
 .timeline-entries {
@@ -547,198 +520,79 @@ a.entry-mark-logo--logos:hover {
     gap: 0.25rem 1rem;
 }
 
-/* Secondary pages keep the same quiet, narrow visual system. */
-.container,
-.container-sm,
-.container-md,
-.container-big {
-    width: min(100%, var(--page-width));
-    margin-right: auto;
-    margin-left: auto;
-}
-
 .navbar {
     display: flex;
     justify-content: flex-end;
+    gap: 1.5rem;
     margin-bottom: 2rem;
     padding-bottom: 0.8rem;
     border-bottom: 1px solid var(--line);
 }
 
-.topic-list,
-.timeline-list,
-.resource-links,
-.publication-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.main-menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-}
-
-.main-menu a {
+.navbar a {
     padding-block: 0.35rem;
     color: var(--ink);
     font-size: 0.86rem;
 }
 
-.main-menu a:hover,
-.main-menu a[aria-current="page"] {
+.navbar a:hover,
+.navbar a[aria-current="page"] {
     color: var(--link);
     text-decoration: underline;
     text-underline-offset: 0.4em;
 }
 
-.page-hero {
-    margin-bottom: 2.5rem;
+.blog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 3rem 0;
 }
 
-.eyebrow,
-.meta-label {
-    margin-bottom: 0.45rem;
-    color: var(--muted);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-}
-
-.text-xxl {
-    max-width: 42rem;
-    margin-bottom: 0.8rem;
+.blog-header h1 {
+    margin-bottom: 0.25rem;
     font-size: 1.7rem;
     line-height: 1.25;
+}
+
+.blog-header p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.blog-header .vortex {
+    width: min(38%, 13rem);
+    height: auto;
+    margin: 0;
+}
+
+.post {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.post time {
+    color: var(--muted);
+    font-size: 0.83rem;
+}
+
+.post h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.08rem;
+    line-height: 1.4;
     text-wrap: balance;
 }
 
-.text-xl {
-    margin-bottom: 1rem;
-    font-size: 1.05rem;
-    line-height: 1.4;
-}
-
-.text-lg,
-.text-md,
-.text-sm,
-.page-intro {
-    font-size: 0.92rem;
-    line-height: 1.5;
-}
-
-.page-intro {
-    max-width: 38rem;
-    margin-bottom: 1rem;
-    color: var(--muted);
+.post p {
+    line-height: 1.65;
     text-wrap: pretty;
-}
-
-.content-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
-    gap: 2.2rem;
-    align-items: start;
-}
-
-.cv-grid,
-.teaching-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.content-card {
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-}
-
-.publications {
-    grid-row: span 2;
-}
-
-.content-card .publication-list {
-    display: grid;
-    gap: 1.3rem;
-}
-
-.content-card .publication-list li {
-    display: grid;
-    gap: 0.35rem;
-}
-
-.publication-title {
-    font-weight: 700;
-    text-wrap: pretty;
-}
-
-.publication-meta {
-    font-size: 0.82rem;
-}
-
-.publication-meta,
-.card-copy,
-.resource-card p,
-.timeline-list span,
-.resource-links span {
-    color: var(--muted);
-}
-
-.card-heading {
-    margin-bottom: 0.8rem;
-    font-size: 0.96rem;
-}
-
-.topic-list,
-.resource-links,
-.timeline-list {
-    display: grid;
-    gap: 0.65rem;
-}
-
-.topic-list li,
-.timeline-list li,
-.resource-links a {
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--line);
-}
-
-.timeline-list li {
-    display: grid;
-    gap: 0.12rem;
-}
-
-.resource-links a {
-    display: grid;
-    gap: 0.1rem;
-    color: var(--ink);
-}
-
-.text-link {
-    font-size: 0.82rem;
-}
-
-.btn {
-    margin-top: 0.5rem;
-}
-
-.project-section .repo-container {
-    margin-top: 0;
-}
-
-body > .site-footer {
-    width: min(100%, var(--page-width));
-    margin-right: auto;
-    margin-left: auto;
-}
-
-body > .site-footer .container {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-}
-
-body > .site-footer p {
-    margin: 0;
 }
 
 @media (min-width: 1680px) {
@@ -776,11 +630,7 @@ body > .site-footer p {
         font-size: 0.89rem;
     }
 
-    .site-shell,
-    .container,
-    .container-sm,
-    .container-md,
-    .container-big {
+    .site-shell {
         width: min(100%, 35rem);
     }
 
@@ -875,7 +725,6 @@ body > .site-footer p {
 
     .publication-copy h3,
     .timeline-entry h3,
-    .note-entry h3,
     .teaching-entry h3,
     .repo-title {
         font-size: 0.86rem;
@@ -883,9 +732,7 @@ body > .site-footer p {
 
     .repo-container,
     .teaching-entries,
-    .content-grid,
-    .cv-grid,
-    .teaching-grid {
+    .post {
         grid-template-columns: 1fr;
     }
 
@@ -894,18 +741,16 @@ body > .site-footer p {
         padding-bottom: 0.6rem;
     }
 
-    .main-menu {
-        width: 100%;
-        justify-content: space-between;
-        column-gap: 0.5rem;
+    .blog-header {
+        margin: 2rem 0;
     }
 
-    .main-menu a {
-        font-size: clamp(0.75rem, 3.2vw, 0.84rem);
+    .post {
+        gap: 0.6rem;
+        padding: 1.5rem 0;
     }
 
-    .site-footer,
-    body > .site-footer .container {
+    .site-footer {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.25rem;

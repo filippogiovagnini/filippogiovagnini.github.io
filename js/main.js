@@ -15,15 +15,14 @@ function loadGitHubRepos() {
         return;
     }
 
-    const headingTag = container.closest('section') ? 'h3' : 'h2';
     for (const repository of pinnedRepositories) {
-        container.appendChild(createRepositoryEntry(repository, headingTag));
+        container.appendChild(createRepositoryEntry(repository));
     }
 }
 
-function createRepositoryEntry(repository, headingTag) {
+function createRepositoryEntry(repository) {
     const entry = document.createElement('article');
-    const heading = document.createElement(headingTag);
+    const heading = document.createElement('h3');
     const link = document.createElement('a');
     const description = document.createElement('p');
     const metadata = document.createElement('p');

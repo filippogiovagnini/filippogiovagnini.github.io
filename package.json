@@ -2,8 +2,8 @@
   "name": "your-project",
   "version": "1.0.0",
   "scripts": {
-    "start": "parcel index.html",
-    "build": "parcel build index.html",
+    "start": "parcel \"*.html\"",
+    "build": "parcel build \"*.html\"",
     "test": "jest",
     "test:watch": "jest --watch"
   },
